@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Character encoding so special symbols render correctly -->
+  <meta charset="UTF-8">
+  <!-- Viewport settings make the website responsive on mobile and tablets -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Portfolio | Alex Rivera</title>
+  
+  <!-- Linking our external CSS file to style the page -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="#home" class="logo">Alex.</a>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header id="home" class="hero-section">
+    <div class="hero-content">
+      <div class="avatar-badge">AR</div>
+      <p class="hero-tagline">Hello! I'm</p>
+      <h1 class="hero-title">Alex Rivera</h1>
+      <p class="hero-subtitle">Computer Science Student & Aspiring Web Developer</p>
+      <div class="hero-buttons">
+        <a href="#projects" class="btn btn-primary">View My Work</a>
+        <button id="say-hello-btn" class="btn btn-secondary">Say Hello 👋</button>
+      </div>
+      <!-- Placeholder where JavaScript will inject a greeting message -->
+      <div id="greeting-box" class="greeting-box hidden"></div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main class="main-container">
+
+    <!-- About Me Section -->
+    <section id="about" class="section">
+      <h2 class="section-title">About Me</h2>
+      <div class="card about-card">
+        <p>
+          I am currently a student exploring the exciting world of software development. 
+          My primary focus is learning modern front-end web development to build clean, 
+          accessible, and user-friendly web experiences.
+        </p>
+        <p>
+          When I'm not coding, you can find me reading tech blogs, participating in student hackathons, 
+          or working on personal coding experiments.
+        </p>
+      </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="section">
+      <h2 class="section-title">My Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-item">
+          <span class="skill-icon">🌐</span>
+          <h3>HTML5</h3>
+          <p>Structuring clean web content</p>
+        </div>
+        <div class="skill-item">
+          <span class="skill-icon">🎨</span>
+          <h3>CSS3</h3>
+          <p>Styling & responsive layout</p>
+        </div>
+        <div class="skill-item">
+          <span class="skill-icon">⚡</span>
+          <h3>JavaScript</h3>
+          <p>Adding interactivity and logic</p>
+        </div>
+        <div class="skill-item">
+          <span class="skill-icon">🐍</span>
+          <h3>Python</h3>
+          <p>Problem solving & automation</p>
+        </div>
+        <div class="skill-item">
+          <span class="skill-icon">📁</span>
+          <h3>Git & GitHub</h3>
+          <p>Version control & collaboration</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="section">
+      <h2 class="section-title">Projects</h2>
+      <div class="projects-grid">
+        
+        <!-- Project 1 -->
+        <article class="card project-card">
+          <div class="project-header">
+            <h3>Study Tracker</h3>
+            <span class="tag">JavaScript</span>
+          </div>
+          <p class="project-description">
+            A minimalist web app designed to track daily study sessions, log pomodoro cycles, and maintain revision notes.
+          </p>
+          <div class="project-footer">
+            <a href="#projects" class="project-link">Learn More &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="card project-card">
+          <div class="project-header">
+            <h3>Student Portfolio</h3>
+            <span class="tag">HTML &amp; CSS</span>
+          </div>
+          <p class="project-description">
+            This portfolio website featuring a clean cream aesthetic, semantic markup, and responsive card layouts.
+          </p>
+          <div class="project-footer">
+            <a href="#projects" class="project-link">Learn More &rarr;</a>
+          </div>
+        </article>
+
+        <!-- Project 3 -->
+        <article class="card project-card">
+          <div class="project-header">
+            <h3>Quizzer</h3>
+            <span class="tag">Web App</span>
+          </div>
+          <p class="project-description">
+            An interactive quiz application with multiple-choice questions, live scoring, and instant answer feedback.
+          </p>
+          <div class="project-footer">
+            <a href="#projects" class="project-link">Learn More &rarr;</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section">
+      <h2 class="section-title">Get in Touch</h2>
+      <div class="card contact-card">
+        <p class="contact-intro">
+          Have an interesting project or just want to connect? Send me a message below!
+        </p>
+
+        <!-- Contact Form handled via JavaScript -->
+        <form id="contact-form" class="contact-form">
+          <div class="form-group">
+            <label for="name">Your Name</label>
+            <input type="text" id="name" name="name" placeholder="e.g. Jane Doe" required>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Your Email</label>
+            <input type="email" id="email" name="email" placeholder="e.g. jane@example.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary submit-btn">Send Message</button>
+        </form>
+
+        <!-- Notification box for form feedback -->
+        <div id="form-feedback" class="form-feedback hidden"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&copy; 2026 Alex Rivera. Built with HTML, CSS, and JavaScript.</p>
+  </footer>
+
+  <!-- Link to external JavaScript file -->
+  <script src="script.js"></script>
+</body>
+</html>
