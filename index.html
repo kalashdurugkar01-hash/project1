@@ -1,120 +1,477 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ClearTrace × Meko | Show Your Work — Explainable Multi-Agent Decisions</title><link rel="icon" type="image/svg+xml" href="cleartrace-logo.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css"><link rel="icon" type="image/svg+xml" href="cleartrace-logo.svg">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClearTrace X | Sign In</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: #F5F0E7;
+  font-family: 'DM Sans', sans-serif;
+  color: #302820;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  min-height: 650px;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  background: #FCFAF6;
+  border: 1px solid #E7DED1;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 25px 70px rgba(85,65,42,0.10);
+}
+
+/* LEFT SIDE */
+
+.left {
+  padding: 55px;
+  background: #EAE1D4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.left::after {
+  content: "";
+  position: absolute;
+  width: 350px;
+  height: 350px;
+  border: 1px solid #C7B8A5;
+  border-radius: 50%;
+  right: -160px;
+  bottom: 70px;
+  box-shadow: 0 0 0 35px #EAE1D455,
+              0 0 0 70px #EAE1D433;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  position: relative;
+  z-index: 2;
+}
+
+.logo-icon {
+  width: 43px;
+  height: 43px;
+  background: #79644F;
+  border-radius: 13px;
+  display: grid;
+  place-items: center;
+  color: white;
+}
+
+.logo-icon svg {
+  width: 25px;
+  height: 25px;
+  stroke: white;
+  fill: none;
+  stroke-width: 1.8;
+}
+
+.logo span {
+  color: #8B735C;
+}
+
+.hero {
+  position: relative;
+  z-index: 2;
+}
+
+.hero .eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: 700;
+  color: #89745E;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(36px,4vw,54px);
+  line-height: 1.18;
+  letter-spacing: -1px;
+  color: #352C23;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: #967B5F;
+  font-style: italic;
+}
+
+.hero p {
+  max-width: 360px;
+  color: #796D60;
+  font-size: 14px;
+  line-height: 1.9;
+}
+
+.art {
+  position: relative;
+  z-index: 2;
+  height: 110px;
+  display: flex;
+  align-items: center;
+}
+
+.art-box {
+  width: 82px;
+  height: 82px;
+  border: 1px solid #AD9A82;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #F1E9DD;
+}
+
+.art-box svg {
+  width: 39px;
+  height: 39px;
+  stroke: #806B54;
+  fill: none;
+  stroke-width: 1.4;
+}
+
+.footer {
+  color: #91816E;
+  font-size: 11px;
+  position: relative;
+  z-index: 2;
+}
+
+/* RIGHT SIDE */
+
+.right {
+  padding: 65px 60px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.tag {
+  color: #9A8063;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.right h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 39px;
+  color: #302820;
+  margin-bottom: 10px;
+}
+
+.subtitle {
+  font-size: 13px;
+  color: #938679;
+  margin-bottom: 38px;
+}
+
+.field {
+  margin-bottom: 22px;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: #574A3C;
+  margin-bottom: 10px;
+}
+
+.field input {
+  width: 100%;
+  height: 52px;
+  padding: 0 16px;
+  border: 1px solid #E5DBCE;
+  border-radius: 9px;
+  background: #F9F6F0;
+  outline: none;
+  color: #352C23;
+  font-family: inherit;
+  font-size: 13px;
+  transition: .25s;
+}
+
+.field input::placeholder {
+  color: #B3A99C;
+}
+
+.field input:focus {
+  border-color: #9A8063;
+  background: white;
+  box-shadow: 0 0 0 3px #9A80631A;
+}
+
+.options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 3px 0 28px;
+  font-size: 11px;
+  color: #887C70;
+}
+
+.options label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.options a, .signup a {
+  color: #927658;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.login-btn {
+  width: 100%;
+  height: 53px;
+  background: #78634E;
+  color: #FFFDF9;
+  border: none;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.login-btn:hover {
+  background: #574735;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px #78634E30;
+}
+
+.signup {
+  text-align: center;
+  margin-top: 28px;
+  font-size: 12px;
+  color: #968A7E;
+}
+
+.status {
+  text-align: center;
+  font-size: 12px;
+  color: #78634E;
+  margin-top: 15px;
+  line-height: 1.6;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #B0A495;
+  font-size: 10px;
+  margin: 25px 0;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #EAE2D7;
+}
+
+.secure {
+  text-align: center;
+  font-size: 10px;
+  color: #A69A8B;
+}
+
+/* MOBILE */
+
+@media(max-width:750px) {
+  body {
+    padding: 15px;
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+    max-width: 450px;
+  }
+
+  .left {
+    padding: 30px;
+    min-height: 300px;
+  }
+
+  .hero h1 {
+    font-size: 35px;
+  }
+
+  .art {
+    display: none;
+  }
+
+  .right {
+    padding: 40px 30px;
+  }
+
+  .right h2 {
+    font-size: 34px;
+  }
+}
+</style>
 </head>
+
 <body>
-  <!-- Top Command Header -->
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <span>CT</span>
-        </div>
-        <div>
-          <div class="brand-row">
-            <h1 class="brand-title">ClearTrace <span class="brand-x">×</span> Meko</h1>
-            <span class="datapack-pill" id="datapack-badge" title="Active Meko Datapack">dp_lending_prescreen_v2</span>
-          </div>
-          <p class="brand-subtitle">Show Your Work — Explain Any Multi-Agent Loan Decision in Under 2 Minutes</p>
-        </div>
-      </div>
 
-      <div class="topbar-actions">
-        <div class="kpi-strip" id="header-kpis">
-          <!-- Populated by app.js -->
-        </div>
-        <button class="btn btn-ghost" id="open-meko-modal-btn" type="button">
-          Meko MCP Setup
-        </button>
-        <button class="btn btn-primary" id="quick-run-tab-btn" type="button">
-          + Run / Resume Agent
-        </button>
+<div class="container">
+
+  <section class="left">
+
+    <div class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2L20 6V12C20 17 16 21 12 22C8 21 4 17 4 12V6Z"/>
+          <path d="M8 12L11 15L17 9"/>
+        </svg>
+      </div>
+      ClearTrace <span>X</span>
+    </div>
+
+    <div class="hero">
+      <div class="eyebrow">INTELLIGENCE · TRANSPARENCY · TRUST</div>
+
+      <h1>
+        Every decision<br>
+        has a <span>story.</span>
+      </h1>
+
+      <p>
+        Understand why your AI agents act.
+        Trace every decision, uncover the context,
+        and bring transparency to autonomous AI.
+      </p>
+    </div>
+
+    <div class="art">
+      <div class="art-box">
+        <svg viewBox="0 0 24 24">
+          <path d="M12 2L20 6V12C20 17 16 21 12 22C8 21 4 17 4 12V6Z"/>
+          <path d="M8 12L11 15L17 9"/>
+        </svg>
       </div>
     </div>
 
-    <!-- Primary Navigation Tabs -->
-    <nav class="nav-tabs" aria-label="ClearTrace Views">
-      <div class="nav-tabs-inner">
-        <button class="nav-tab active" data-view="explainer" type="button">
-          <span class="tab-num">1</span>
-          <span>Explain This Decision</span>
-          <span class="tab-badge">2-Min Read</span>
-        </button>
-        <button class="nav-tab" data-view="portal" type="button">
-          <span class="tab-num">2</span>
-          <span>Meko Portal Trace View</span>
-        </button>
-        <button class="nav-tab" data-view="lab" type="button">
-          <span class="tab-num">3</span>
-          <span>Trace &amp; Resume Lab</span>
-        </button>
-        <button class="nav-tab" data-view="audit" type="button">
-          <span class="tab-num">4</span>
-          <span>Audit Report</span>
-          <span class="tab-badge neutral" id="audit-count-badge">12</span>
-        </button>
-      </div>
-    </nav>
-  </header>
-
-  <main class="workspace">
-    <!-- Left Sidebar: Decision Trace Navigator (12+ Traces) -->
-    <aside class="trace-sidebar" aria-label="Decision Traces">
-      <div class="sidebar-header">
-        <div>
-          <h2 class="sidebar-title">Decision Traces</h2>
-          <p class="sidebar-sub" id="sidebar-count">12 traced decisions</p>
-        </div>
-        <button class="btn-icon-text" id="reset-demo-btn" type="button" title="Reset to initial 12 traces">Reset</button>
-      </div>
-
-      <div class="sidebar-filters">
-        <input type="search" id="trace-search" class="search-input" placeholder="Search applicant, ID, policy..." aria-label="Search decision traces">
-        <div class="filter-pills" id="outcome-filters">
-          <button class="filter-pill active" data-filter="ALL" type="button">All</button>
-          <button class="filter-pill" data-filter="APPROVED" type="button">Approved</button>
-          <button class="filter-pill" data-filter="CONDITIONAL" type="button">Conditional</button>
-          <button class="filter-pill" data-filter="DECLINED" type="button">Declined</button>
-          <button class="filter-pill" data-filter="RESUMED" type="button">Resumed / Failed</button>
-        </div>
-      </div>
-
-      <div class="trace-list" id="trace-list">
-        <!-- Populated by app.js -->
-      </div>
-    </aside>
-
-    <!-- Main Viewport -->
-    <section class="main-stage" id="main-stage">
-      <!-- Dynamic view content rendered here -->
-    </section>
-  </main>
-
-  <!-- Meko MCP & Architecture Modal -->
-  <div class="modal-backdrop hidden" id="meko-modal" role="dialog" aria-modal="true" aria-labelledby="meko-modal-title">
-    <div class="modal-card">
-      <div class="modal-header">
-        <div>
-          <h2 id="meko-modal-title">Meko Core Integration &amp; Trace Schema</h2>
-          <p class="modal-sub">How ClearTrace maps every multi-agent decision to Meko Datapacks, Memory, Conversations, and Trace &amp; Resume</p>
-        </div>
-        <button class="btn btn-ghost" id="close-meko-modal-btn" type="button">Close</button>
-      </div>
-      <div class="modal-body" id="meko-modal-body">
-        <!-- Populated by app.js -->
-      </div>
+    <div class="footer">
+      © 2026 ClearTrace X. All rights reserved.
     </div>
-  </div>
 
-  <script src="data/traces.js"></script>
-  <script src="engine/agents.js"></script>
-  <script src="app.js"></script>
+  </section>
+
+  <section class="right">
+
+    <div class="tag">WELCOME BACK</div>
+
+    <h2>Sign in</h2>
+
+    <p class="subtitle">
+      Enter your details to access your dashboard.
+    </p>
+
+    <form id="loginForm">
+
+      <div class="field">
+        <label>Email address</label>
+        <input
+          type="email"
+          placeholder="name@example.com"
+          required
+        >
+      </div>
+
+      <div class="field">
+        <label>Password</label>
+        <input
+          type="password"
+          placeholder="Enter your password"
+          required
+        >
+      </div>
+
+      <div class="options">
+        <label>
+          <input type="checkbox">
+          Remember me
+        </label>
+
+        <a href="#" id="forgot">Forgot password?</a>
+      </div>
+
+      <button class="login-btn" type="submit">
+        Sign in →
+      </button>
+
+      <p class="status" id="status"></p>
+
+    </form>
+
+    <div class="divider">OR</div>
+
+    <div class="signup">
+      Don't have an account?
+      <a href="#" id="create">Create account</a>
+    </div>
+
+    <div class="secure" style="margin-top:35px">
+      ◈ &nbsp; Secure access to your AI audit workspace
+    </div>
+
+  </section>
+
+</div>
+
+<script>
+const status = document.getElementById("status");
+
+document.getElementById("loginForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  status.textContent =
+    "Demo only — authentication backend is not connected yet.";
+});
+
+document.getElementById("forgot").addEventListener("click", function(e) {
+  e.preventDefault();
+  status.textContent = "Password recovery is coming soon.";
+});
+
+document.getElementById("create").addEventListener("click", function(e) {
+  e.preventDefault();
+  status.textContent = "Sign up page is coming soon.";
+});
+</script>
+
 </body>
 </html>
