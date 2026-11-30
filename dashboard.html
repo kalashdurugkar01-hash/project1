@@ -1,1 +1,98 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClearTrace X | Dashboard</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #F5F0E7;
+  color: #302820;
+  font-family: Arial, sans-serif;
+}
+nav {
+  padding: 24px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #EAE1D4;
+  border-bottom: 1px solid #DED3C4;
+}
+.logo { font-size: 22px; font-weight: 800; }
+.logo span { color: #927658; }
+button {
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 8px;
+  background: #78634E;
+  color: white;
+  cursor: pointer;
+}
+main {
+  max-width: 1050px;
+  margin: 65px auto;
+  padding: 20px;
+}
+h1 { font-size: 38px; }
+p { color: #887C70; }
+.card {
+  margin-top: 35px;
+  padding: 35px;
+  background: #FCFAF6;
+  border: 1px solid #E7DED1;
+  border-radius: 18px;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">ClearTrace <span>X</span></div>
+  <button id="logout">Logout</button>
+</nav>
+
+<main>
+  <p>YOUR WORKSPACE</p>
+  <h1>Welcome to ClearTrace X.</h1>
+  <div class="card">
+    <h2>Dashboard</h2>
+    <p id="user">Loading account...</p>
+    <p>Your AI audit workspace is ready.</p>
+  </div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+async function init() {
+  const { data, error } = await supabaseClient.auth.getSession();
+
+  if (error || !data.session) {
+    location.replace("index.html");
+    return;
+  }
+
+  document.getElementById("user").textContent =
+    "Logged in as: " + data.session.user.email;
+}
+
+supabaseClient.auth.onAuthStateChange((event, session) => {
+  if (event === "SIGNED_OUT" || !session) {
+    location.replace("index.html");
+  }
+});
+
+document.getElementById("logout").onclick = async () => {
+  const { error } = await supabaseClient.auth.signOut();
+  if (error) alert(error.message);
+};
+
+init();
+</script>
+</body>
+</html>
+
