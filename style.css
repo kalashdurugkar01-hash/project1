@@ -1457,3 +1457,120 @@ button:focus-visible,
     outline-offset: 3px;
 }
 
+/* =====================================
+   LUXURY ABSTRACT VISUAL BACKGROUND
+   Cream + Beige + Champagne Gold
+===================================== */
+
+body {
+    position: relative;
+    isolation: isolate;
+    background:
+        radial-gradient(
+            ellipse at 12% 18%,
+            rgba(222, 200, 164, 0.48),
+            transparent 34%
+        ),
+        radial-gradient(
+            ellipse at 88% 12%,
+            rgba(198, 168, 117, 0.22),
+            transparent 32%
+        ),
+        radial-gradient(
+            ellipse at 75% 85%,
+            rgba(229, 213, 187, 0.65),
+            transparent 38%
+        ),
+        linear-gradient(
+            135deg,
+            #FAF7F0 0%,
+            #F1E8D9 50%,
+            #F8F3E9 100%
+        );
+
+    background-attachment: fixed;
+    overflow-x: hidden;
+}
+
+/* Decorative abstract visuals */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 15% 25%,
+            rgba(255,255,255,0.8) 0,
+            transparent 18%
+        ),
+        radial-gradient(
+            circle at 85% 65%,
+            rgba(193,158,103,0.16) 0,
+            transparent 20%
+        ),
+        radial-gradient(
+            ellipse at 50% 50%,
+            transparent 45%,
+            rgba(177,145,99,0.08) 100%
+        );
+
+    animation: luxuryFloat 18s ease-in-out infinite alternate;
+}
+
+/* Soft golden light */
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 380px;
+    height: 380px;
+    top: 12%;
+    right: -140px;
+    z-index: -1;
+    pointer-events: none;
+
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(198,168,117,0.22),
+        rgba(198,168,117,0.04) 45%,
+        transparent 70%
+    );
+
+    filter: blur(12px);
+    animation: goldFloat 14s ease-in-out infinite alternate;
+}
+
+@keyframes luxuryFloat {
+    from {
+        transform: translateY(-12px) scale(1);
+    }
+
+    to {
+        transform: translateY(15px) scale(1.04);
+    }
+}
+
+@keyframes goldFloat {
+    from {
+        transform: translate(-15px, 0);
+    }
+
+    to {
+        transform: translate(-55px, 35px);
+    }
+}
+
+/* Respect reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+    body::before,
+    body::after {
+        animation: none;
+    }
+}
+
