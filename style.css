@@ -1053,3 +1053,148 @@ p {
     margin-bottom: 12px;
   }
 }
+
+/* =====================================
+   PREMIUM FUTURISTIC UI
+===================================== */
+
+body {
+    background-color: #070b18;
+    background-image:
+        radial-gradient(ellipse at 15% 20%, rgba(0, 112, 255, 0.25), transparent 40%),
+        radial-gradient(ellipse at 85% 25%, rgba(139, 45, 255, 0.22), transparent 40%),
+        radial-gradient(ellipse at 50% 90%, rgba(0, 220, 255, 0.15), transparent 45%);
+    background-attachment: fixed;
+    color: #ffffff;
+}
+
+/* Animated Background Glow */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -50%;
+    pointer-events: none;
+    z-index: -1;
+    background: radial-gradient(circle, rgba(70, 100, 255, 0.12), transparent 45%);
+    animation: premiumGlow 12s ease-in-out infinite alternate;
+}
+
+@keyframes premiumGlow {
+    from {
+        transform: translate(-5%, -5%) scale(1);
+    }
+    to {
+        transform: translate(5%, 5%) scale(1.2);
+    }
+}
+
+/* =====================================
+   3D PREMIUM BUTTONS
+===================================== */
+
+button,
+.btn,
+.button {
+    position: relative;
+    display: inline-block;
+    padding: 13px 28px;
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 12px;
+
+    color: white;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+
+    background: linear-gradient(
+        135deg,
+        #2563eb,
+        #7c3aed,
+        #06b6d4
+    );
+
+    box-shadow:
+        0 5px 0 #172b70,
+        0 10px 25px rgba(37,99,235,0.35),
+        inset 0 1px 2px rgba(255,255,255,0.4);
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+button:hover,
+.btn:hover,
+.button:hover {
+    transform: translateY(-4px);
+    box-shadow:
+        0 9px 0 #172b70,
+        0 16px 30px rgba(37,99,235,0.45),
+        inset 0 1px 3px rgba(255,255,255,0.5);
+    filter: brightness(1.15);
+}
+
+button:active,
+.btn:active,
+.button:active {
+    transform: translateY(3px);
+    box-shadow:
+        0 2px 0 #172b70,
+        0 5px 12px rgba(37,99,235,0.3);
+}
+
+/* =====================================
+   GLASSMORPHISM CARDS
+===================================== */
+
+.card,
+.glass-card {
+    background: rgba(255,255,255,0.055);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 18px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    box-shadow:
+        0 12px 35px rgba(0,0,0,0.25),
+        inset 0 1px 0 rgba(255,255,255,0.08);
+
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.card:hover,
+.glass-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(96,165,250,0.5);
+}
+
+/* Smooth selection */
+
+::selection {
+    background: #6366f1;
+    color: white;
+}
+
+/* Mobile optimization */
+
+@media (max-width: 600px) {
+    button,
+    .btn,
+    .button {
+        padding: 11px 21px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body::before {
+        animation: none;
+    }
+
+    button,
+    .btn,
+    .button,
+    .card,
+    .glass-card {
+        transition: none;
+    }
+}
