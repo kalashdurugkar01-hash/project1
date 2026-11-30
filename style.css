@@ -1404,3 +1404,56 @@ a:hover {
     }
 }
 
+/* FIX: BUTTON WHITE ON CLICK */
+
+button,
+.btn,
+.button,
+input[type="button"],
+input[type="submit"] {
+    background: linear-gradient(
+        135deg,
+        #D8BE91,
+        #B99763,
+        #A98450
+    ) !important;
+
+    color: #FFFFFF !important;
+    border: 1px solid #D8BD91;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:hover,
+.btn:hover,
+.button:hover {
+    background: linear-gradient(
+        135deg,
+        #E1C99F,
+        #C5A576,
+        #A98450
+    ) !important;
+}
+
+button:active,
+button:focus,
+.btn:active,
+.btn:focus,
+.button:active,
+.button:focus {
+    background: linear-gradient(
+        135deg,
+        #D8BE91,
+        #B99763,
+        #A98450
+    ) !important;
+
+    color: #FFFFFF !important;
+    outline: none;
+}
+
+button:focus-visible,
+.btn:focus-visible {
+    outline: 3px solid #C6A875;
+    outline-offset: 3px;
+}
+
