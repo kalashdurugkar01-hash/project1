@@ -453,23 +453,95 @@ body {
 
 </div>
 
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+
 <script>
+const form = document.getElementById("loginForm");
 const status = document.getElementById("status");
+const signupArea = document.querySelector(".signup");
 
-document.getElementById("loginForm").addEventListener("submit", function(e) {
-  e.preventDefault();
-  status.textContent =
-    "Demo only — authentication backend is not connected yet.";
+let signupMode = false;
+
+signupArea.addEventListener("click", (e) => {
+  if (e.target.id === "create") {
+    e.preventDefault();
+    signupMode = !signupMode;
+
+    document.querySelector(".right h2").textContent =
+      signupMode ? "Create account" : "Sign in";
+
+    document.querySelector(".tag").textContent =
+      signupMode ? "JOIN CLEARTRACE X" : "WELCOME BACK";
+
+    document.querySelector(".login-btn").textContent =
+      signupMode ? "Create account →" : "Sign in →";
+
+    signupArea.innerHTML = signupMode
+      ? 'Already have an account? <a href="#" id="create">Sign in</a>'
+      : 'Don\'t have an account? <a href="#" id="create">Create account</a>';
+
+    status.textContent = "";
+  }
 });
 
-document.getElementById("forgot").addEventListener("click", function(e) {
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
-  status.textContent = "Password recovery is coming soon.";
+
+  const email = form.querySelector('[type="email"]').value.trim();
+  const password = form.querySelector('[type="password"]').value;
+
+  status.textContent = "Please wait...";
+
+  try {
+    if (signupMode) {
+      const { data, error } = await supabaseClient.auth.signUp({
+        email,
+        password,
+        options: {
+          emailRedirectTo: location.origin + "/dashboard.html"
+        }
+      });
+
+      if (error) throw error;
+
+      status.textContent = data.session
+        ? "Account created successfully!"
+        : "Check your email to verify your account.";
+
+    } else {
+      const { error } = await supabaseClient.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) throw error;
+
+      location.href = "dashboard.html";
+    }
+  } catch (error) {
+    status.textContent = error.message;
+  }
 });
 
-document.getElementById("create").addEventListener("click", function(e) {
+document.getElementById("forgot").addEventListener("click", async (e) => {
   e.preventDefault();
-  status.textContent = "Sign up page is coming soon.";
+
+  const email = form.querySelector('[type="email"]').value.trim();
+
+  if (!email) {
+    status.textContent = "Enter your email first.";
+    return;
+  }
+
+  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+    redirectTo: location.origin + "/reset-password.html"
+  });
+
+  status.textContent = error
+    ? error.message
+    : "Reset link sent. Check your email.";
 });
 </script>
 
