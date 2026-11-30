@@ -1,188 +1,120 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Character encoding so special symbols render correctly -->
   <meta charset="UTF-8">
-  <!-- Viewport settings make the website responsive on mobile and tablets -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Portfolio | Alex Rivera</title>
-  
-  <!-- Linking our external CSS file to style the page -->
+  <title>ClearTrace × Meko | Show Your Work — Explainable Multi-Agent Decisions</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-  <!-- Navigation Bar -->
-  <nav class="navbar">
-    <div class="nav-container">
-      <a href="#home" class="logo">Alex.</a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <!-- Hero Section -->
-  <header id="home" class="hero-section">
-    <div class="hero-content">
-      <div class="avatar-badge">AR</div>
-      <p class="hero-tagline">Hello! I'm</p>
-      <h1 class="hero-title">Alex Rivera</h1>
-      <p class="hero-subtitle">Computer Science Student & Aspiring Web Developer</p>
-      <div class="hero-buttons">
-        <a href="#projects" class="btn btn-primary">View My Work</a>
-        <button id="say-hello-btn" class="btn btn-secondary">Say Hello 👋</button>
+  <!-- Top Command Header -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span>CT</span>
+        </div>
+        <div>
+          <div class="brand-row">
+            <h1 class="brand-title">ClearTrace <span class="brand-x">×</span> Meko</h1>
+            <span class="datapack-pill" id="datapack-badge" title="Active Meko Datapack">dp_lending_prescreen_v2</span>
+          </div>
+          <p class="brand-subtitle">Show Your Work — Explain Any Multi-Agent Loan Decision in Under 2 Minutes</p>
+        </div>
       </div>
-      <!-- Placeholder where JavaScript will inject a greeting message -->
-      <div id="greeting-box" class="greeting-box hidden"></div>
+
+      <div class="topbar-actions">
+        <div class="kpi-strip" id="header-kpis">
+          <!-- Populated by app.js -->
+        </div>
+        <button class="btn btn-ghost" id="open-meko-modal-btn" type="button">
+          Meko MCP Setup
+        </button>
+        <button class="btn btn-primary" id="quick-run-tab-btn" type="button">
+          + Run / Resume Agent
+        </button>
+      </div>
     </div>
+
+    <!-- Primary Navigation Tabs -->
+    <nav class="nav-tabs" aria-label="ClearTrace Views">
+      <div class="nav-tabs-inner">
+        <button class="nav-tab active" data-view="explainer" type="button">
+          <span class="tab-num">1</span>
+          <span>Explain This Decision</span>
+          <span class="tab-badge">2-Min Read</span>
+        </button>
+        <button class="nav-tab" data-view="portal" type="button">
+          <span class="tab-num">2</span>
+          <span>Meko Portal Trace View</span>
+        </button>
+        <button class="nav-tab" data-view="lab" type="button">
+          <span class="tab-num">3</span>
+          <span>Trace &amp; Resume Lab</span>
+        </button>
+        <button class="nav-tab" data-view="audit" type="button">
+          <span class="tab-num">4</span>
+          <span>Audit Report</span>
+          <span class="tab-badge neutral" id="audit-count-badge">12</span>
+        </button>
+      </div>
+    </nav>
   </header>
 
-  <!-- Main Content Area -->
-  <main class="main-container">
-
-    <!-- About Me Section -->
-    <section id="about" class="section">
-      <h2 class="section-title">About Me</h2>
-      <div class="card about-card">
-        <p>
-          I am currently a student exploring the exciting world of software development. 
-          My primary focus is learning modern front-end web development to build clean, 
-          accessible, and user-friendly web experiences.
-        </p>
-        <p>
-          When I'm not coding, you can find me reading tech blogs, participating in student hackathons, 
-          or working on personal coding experiments.
-        </p>
+  <main class="workspace">
+    <!-- Left Sidebar: Decision Trace Navigator (12+ Traces) -->
+    <aside class="trace-sidebar" aria-label="Decision Traces">
+      <div class="sidebar-header">
+        <div>
+          <h2 class="sidebar-title">Decision Traces</h2>
+          <p class="sidebar-sub" id="sidebar-count">12 traced decisions</p>
+        </div>
+        <button class="btn-icon-text" id="reset-demo-btn" type="button" title="Reset to initial 12 traces">Reset</button>
       </div>
-    </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="section">
-      <h2 class="section-title">My Skills</h2>
-      <div class="skills-grid">
-        <div class="skill-item">
-          <span class="skill-icon">🌐</span>
-          <h3>HTML5</h3>
-          <p>Structuring clean web content</p>
-        </div>
-        <div class="skill-item">
-          <span class="skill-icon">🎨</span>
-          <h3>CSS3</h3>
-          <p>Styling & responsive layout</p>
-        </div>
-        <div class="skill-item">
-          <span class="skill-icon">⚡</span>
-          <h3>JavaScript</h3>
-          <p>Adding interactivity and logic</p>
-        </div>
-        <div class="skill-item">
-          <span class="skill-icon">🐍</span>
-          <h3>Python</h3>
-          <p>Problem solving & automation</p>
-        </div>
-        <div class="skill-item">
-          <span class="skill-icon">📁</span>
-          <h3>Git & GitHub</h3>
-          <p>Version control & collaboration</p>
+      <div class="sidebar-filters">
+        <input type="search" id="trace-search" class="search-input" placeholder="Search applicant, ID, policy..." aria-label="Search decision traces">
+        <div class="filter-pills" id="outcome-filters">
+          <button class="filter-pill active" data-filter="ALL" type="button">All</button>
+          <button class="filter-pill" data-filter="APPROVED" type="button">Approved</button>
+          <button class="filter-pill" data-filter="CONDITIONAL" type="button">Conditional</button>
+          <button class="filter-pill" data-filter="DECLINED" type="button">Declined</button>
+          <button class="filter-pill" data-filter="RESUMED" type="button">Resumed / Failed</button>
         </div>
       </div>
-    </section>
 
-    <!-- Projects Section -->
-    <section id="projects" class="section">
-      <h2 class="section-title">Projects</h2>
-      <div class="projects-grid">
-        
-        <!-- Project 1 -->
-        <article class="card project-card">
-          <div class="project-header">
-            <h3>Study Tracker</h3>
-            <span class="tag">JavaScript</span>
-          </div>
-          <p class="project-description">
-            A minimalist web app designed to track daily study sessions, log pomodoro cycles, and maintain revision notes.
-          </p>
-          <div class="project-footer">
-            <a href="#projects" class="project-link">Learn More &rarr;</a>
-          </div>
-        </article>
-
-        <!-- Project 2 -->
-        <article class="card project-card">
-          <div class="project-header">
-            <h3>Student Portfolio</h3>
-            <span class="tag">HTML &amp; CSS</span>
-          </div>
-          <p class="project-description">
-            This portfolio website featuring a clean cream aesthetic, semantic markup, and responsive card layouts.
-          </p>
-          <div class="project-footer">
-            <a href="#projects" class="project-link">Learn More &rarr;</a>
-          </div>
-        </article>
-
-        <!-- Project 3 -->
-        <article class="card project-card">
-          <div class="project-header">
-            <h3>Quizzer</h3>
-            <span class="tag">Web App</span>
-          </div>
-          <p class="project-description">
-            An interactive quiz application with multiple-choice questions, live scoring, and instant answer feedback.
-          </p>
-          <div class="project-footer">
-            <a href="#projects" class="project-link">Learn More &rarr;</a>
-          </div>
-        </article>
-
+      <div class="trace-list" id="trace-list">
+        <!-- Populated by app.js -->
       </div>
+    </aside>
+
+    <!-- Main Viewport -->
+    <section class="main-stage" id="main-stage">
+      <!-- Dynamic view content rendered here -->
     </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="section">
-      <h2 class="section-title">Get in Touch</h2>
-      <div class="card contact-card">
-        <p class="contact-intro">
-          Have an interesting project or just want to connect? Send me a message below!
-        </p>
-
-        <!-- Contact Form handled via JavaScript -->
-        <form id="contact-form" class="contact-form">
-          <div class="form-group">
-            <label for="name">Your Name</label>
-            <input type="text" id="name" name="name" placeholder="e.g. Jane Doe" required>
-          </div>
-
-          <div class="form-group">
-            <label for="email">Your Email</label>
-            <input type="email" id="email" name="email" placeholder="e.g. jane@example.com" required>
-          </div>
-
-          <div class="form-group">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
-          </div>
-
-          <button type="submit" class="btn btn-primary submit-btn">Send Message</button>
-        </form>
-
-        <!-- Notification box for form feedback -->
-        <div id="form-feedback" class="form-feedback hidden"></div>
-      </div>
-    </section>
-
   </main>
 
-  <!-- Footer -->
-  <footer class="footer">
-    <p>&copy; 2026 Alex Rivera. Built with HTML, CSS, and JavaScript.</p>
-  </footer>
+  <!-- Meko MCP & Architecture Modal -->
+  <div class="modal-backdrop hidden" id="meko-modal" role="dialog" aria-modal="true" aria-labelledby="meko-modal-title">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="meko-modal-title">Meko Core Integration &amp; Trace Schema</h2>
+          <p class="modal-sub">How ClearTrace maps every multi-agent decision to Meko Datapacks, Memory, Conversations, and Trace &amp; Resume</p>
+        </div>
+        <button class="btn btn-ghost" id="close-meko-modal-btn" type="button">Close</button>
+      </div>
+      <div class="modal-body" id="meko-modal-body">
+        <!-- Populated by app.js -->
+      </div>
+    </div>
+  </div>
 
-  <!-- Link to external JavaScript file -->
-  <script src="script.js"></script>
+  <script src="data/traces.js"></script>
+  <script src="engine/agents.js"></script>
+  <script src="app.js"></script>
 </body>
 </html>
