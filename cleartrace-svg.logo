@@ -1,1 +1,32 @@
 
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180">
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E8D2A5"/>
+      <stop offset="50%" stop-color="#B58D50"/>
+      <stop offset="100%" stop-color="#806038"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="180" rx="20" fill="#FAF7F0"/>
+
+  <g transform="translate(25 25)" fill="none"
+     stroke="url(#gold)" stroke-width="7"
+     stroke-linecap="round" stroke-linejoin="round">
+    <path d="M65 5 L115 25 V65 C115 100 90 120 65 132 C40 120 15 100 15 65 V25 Z"/>
+    <circle cx="60" cy="59" r="25"/>
+    <path d="M78 78 L99 99"/>
+    <path d="M48 59 L57 68 L74 48"/>
+  </g>
+
+  <text x="165" y="88" font-family="Georgia,serif"
+        font-size="52" font-weight="bold" fill="#45382D">
+    ClearTrace<tspan fill="#AD8954">X</tspan>
+  </text>
+
+  <text x="168" y="120" font-family="Arial,sans-serif"
+        font-size="15" letter-spacing="4" fill="#806C54">
+    TRACE • VERIFY • EXPLAIN
+  </text>
+</svg>
+
