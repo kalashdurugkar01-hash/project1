@@ -1574,3 +1574,22 @@ body::after {
     }
 }
 
+.brand-logo {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.brand-logo img {
+    width: 230px;
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+@media (max-width: 600px) {
+    .brand-logo img {
+        width: 175px;
+    }
+}
+
