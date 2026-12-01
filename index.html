@@ -1,8 +1,16 @@
 
 <!DOCTYPE html>
 <html lang="en">
-<head><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
+<head>const SUPABASE_URL = "https://wvnblnmcbkjxkyondjlk.supabase.co";
+
+const SUPABASE_ANON_KEY = "YOUR_PUBLISHABLE_KEY";
+
+const supabaseClient = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_ANON_KEY
+);
+
+console.log("Supabase connected successfully!");
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ClearTrace X | Sign In</title>
@@ -455,8 +463,6 @@ body {
 </div>
 
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
 
 <script>
 const form = document.getElementById("loginForm");
