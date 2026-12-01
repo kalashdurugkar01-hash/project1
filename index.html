@@ -1,16 +1,7 @@
 
 <!DOCTYPE html>
 <html lang="en">
-<head>const SUPABASE_URL = "https://wvnblnmcbkjxkyondjlk.supabase.co";
-
-const SUPABASE_ANON_KEY = "YOUR_PUBLISHABLE_KEY";
-
-const supabaseClient = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_ANON_KEY
-);
-
-console.log("Supabase connected successfully!");
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ClearTrace X | Sign In</title>
@@ -47,8 +38,6 @@ body {
   overflow: hidden;
   box-shadow: 0 25px 70px rgba(85,65,42,0.10);
 }
-
-/* LEFT SIDE */
 
 .left {
   padding: 55px;
@@ -91,7 +80,6 @@ body {
   border-radius: 13px;
   display: grid;
   place-items: center;
-  color: white;
 }
 
 .logo-icon svg {
@@ -102,9 +90,7 @@ body {
   stroke-width: 1.8;
 }
 
-.logo span {
-  color: #8B735C;
-}
+.logo span { color: #8B735C; }
 
 .hero {
   position: relative;
@@ -123,7 +109,6 @@ body {
   font-family: 'Playfair Display', serif;
   font-size: clamp(36px,4vw,54px);
   line-height: 1.18;
-  letter-spacing: -1px;
   color: #352C23;
   margin-bottom: 20px;
 }
@@ -173,8 +158,6 @@ body {
   z-index: 2;
 }
 
-/* RIGHT SIDE */
-
 .right {
   padding: 65px 60px;
   display: flex;
@@ -203,9 +186,7 @@ body {
   margin-bottom: 38px;
 }
 
-.field {
-  margin-bottom: 22px;
-}
+.field { margin-bottom: 22px; }
 
 .field label {
   display: block;
@@ -226,11 +207,6 @@ body {
   color: #352C23;
   font-family: inherit;
   font-size: 13px;
-  transition: .25s;
-}
-
-.field input::placeholder {
-  color: #B3A99C;
 }
 
 .field input:focus {
@@ -271,14 +247,9 @@ body {
   font-size: 13px;
   font-weight: 700;
   cursor: pointer;
-  transition: .25s;
 }
 
-.login-btn:hover {
-  background: #574735;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px #78634E30;
-}
+.login-btn:hover { background: #574735; }
 
 .signup {
   text-align: center;
@@ -318,12 +289,8 @@ body {
   color: #A69A8B;
 }
 
-/* MOBILE */
-
 @media(max-width:750px) {
-  body {
-    padding: 15px;
-  }
+  body { padding: 15px; }
 
   .container {
     grid-template-columns: 1fr;
@@ -335,21 +302,10 @@ body {
     min-height: 300px;
   }
 
-  .hero h1 {
-    font-size: 35px;
-  }
-
-  .art {
-    display: none;
-  }
-
-  .right {
-    padding: 40px 30px;
-  }
-
-  .right h2 {
-    font-size: 34px;
-  }
+  .hero h1 { font-size: 35px; }
+  .art { display: none; }
+  .right { padding: 40px 30px; }
+  .right h2 { font-size: 34px; }
 }
 </style>
 </head>
@@ -358,112 +314,107 @@ body {
 
 <div class="container">
 
-  <section class="left">
+<section class="left">
 
-    <div class="logo">
-      <div class="logo-icon">
-        <svg viewBox="0 0 24 24">
-          <path d="M12 2L20 6V12C20 17 16 21 12 22C8 21 4 17 4 12V6Z"/>
-          <path d="M8 12L11 15L17 9"/>
-        </svg>
-      </div>
-      ClearTrace <span>X</span>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 2L20 6V12C20 17 16 21 12 22C8 21 4 17 4 12V6Z"/>
+        <path d="M8 12L11 15L17 9"/>
+      </svg>
     </div>
+    ClearTrace <span>X</span>
+  </div>
 
-    <div class="hero">
-      <div class="eyebrow">INTELLIGENCE · TRANSPARENCY · TRUST</div>
-
-      <h1>
-        Every decision<br>
-        has a <span>story.</span>
-      </h1>
-
-      <p>
-        Understand why your AI agents act.
-        Trace every decision, uncover the context,
-        and bring transparency to autonomous AI.
-      </p>
-    </div>
-
-    <div class="art">
-      <div class="art-box">
-        <svg viewBox="0 0 24 24">
-          <path d="M12 2L20 6V12C20 17 16 21 12 22C8 21 4 17 4 12V6Z"/>
-          <path d="M8 12L11 15L17 9"/>
-        </svg>
-      </div>
-    </div>
-
-    <div class="footer">
-      © 2026 ClearTrace X. All rights reserved.
-    </div>
-
-  </section>
-
-  <section class="right">
-
-    <div class="tag">WELCOME BACK</div>
-
-    <h2>Sign in</h2>
-
-    <p class="subtitle">
-      Enter your details to access your dashboard.
+  <div class="hero">
+    <div class="eyebrow">INTELLIGENCE · TRANSPARENCY · TRUST</div>
+    <h1>Every decision<br>has a <span>story.</span></h1>
+    <p>
+      Understand why your AI agents act.
+      Trace every decision, uncover the context,
+      and bring transparency to autonomous AI.
     </p>
+  </div>
 
-    <form id="loginForm">
+  <div class="art">
+    <div class="art-box">
+      <svg viewBox="0 0 24 24">
+        <path d="M12 2L20 6V12C20 17 16 21 12 22C8 21 4 17 4 12V6Z"/>
+        <path d="M8 12L11 15L17 9"/>
+      </svg>
+    </div>
+  </div>
 
-      <div class="field">
-        <label>Email address</label>
-        <input
-          type="email"
-          placeholder="name@example.com"
-          required
-        >
-      </div>
+  <div class="footer">
+    © 2026 ClearTrace X. All rights reserved.
+  </div>
 
-      <div class="field">
-        <label>Password</label>
-        <input
-          type="password"
-          placeholder="Enter your password"
-          required
-        >
-      </div>
+</section>
 
-      <div class="options">
-        <label>
-          <input type="checkbox">
-          Remember me
-        </label>
+<section class="right">
 
-        <a href="#" id="forgot">Forgot password?</a>
-      </div>
+  <div class="tag">WELCOME BACK</div>
+  <h2>Sign in</h2>
 
-      <button class="login-btn" type="submit">
-        Sign in →
-      </button>
+  <p class="subtitle">
+    Enter your details to access your dashboard.
+  </p>
 
-      <p class="status" id="status"></p>
+  <form id="loginForm">
 
-    </form>
-
-    <div class="divider">OR</div>
-
-    <div class="signup">
-      Don't have an account?
-      <a href="#" id="create">Create account</a>
+    <div class="field">
+      <label>Email address</label>
+      <input type="email" placeholder="name@example.com" required>
     </div>
 
-    <div class="secure" style="margin-top:35px">
-      ◈ &nbsp; Secure access to your AI audit workspace
+    <div class="field">
+      <label>Password</label>
+      <input type="password" placeholder="Enter your password" required>
     </div>
 
-  </section>
+    <div class="options">
+      <label>
+        <input type="checkbox">
+        Remember me
+      </label>
 
+      <a href="#" id="forgot">Forgot password?</a>
+    </div>
+
+    <button class="login-btn" type="submit">
+      Sign in →
+    </button>
+
+    <p class="status" id="status"></p>
+
+  </form>
+
+  <div class="divider">OR</div>
+
+  <div class="signup">
+    Don't have an account?
+    <a href="#" id="create">Create account</a>
+  </div>
+
+  <div class="secure" style="margin-top:35px">
+    ◈ &nbsp; Secure access to your AI audit workspace
+  </div>
+
+</section>
 </div>
 
+<!-- SUPABASE LIBRARY -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
+<!-- SUPABASE INITIALIZATION -->
+<script>
+const supabaseClient = window.supabase.createClient(
+  "https://wvnblnmcbkjxkyondjlk.supabase.co",
+  "sb_publishable_8ae8WDo4kMuyK15WJtgIEA_lBYsbieF"
+);
+</script>
 
+<!-- LOGIN / SIGNUP -->
 <script>
 const form = document.getElementById("loginForm");
 const status = document.getElementById("status");
@@ -527,11 +478,13 @@ form.addEventListener("submit", async (e) => {
 
       location.href = "dashboard.html";
     }
+
   } catch (error) {
     status.textContent = error.message;
   }
 });
 
+// FORGOT PASSWORD
 document.getElementById("forgot").addEventListener("click", async (e) => {
   e.preventDefault();
 
@@ -542,16 +495,20 @@ document.getElementById("forgot").addEventListener("click", async (e) => {
     return;
   }
 
-  const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-    redirectTo: location.origin + "/reset-password.html"
-  });
+  try {
+    const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+      redirectTo: location.origin + "/reset-password.html"
+    });
 
-  status.textContent = error
-    ? error.message
-    : "Reset link sent. Check your email.";
+    if (error) throw error;
+
+    status.textContent = "Reset link sent. Check your email.";
+
+  } catch (error) {
+    status.textContent = error.message;
+  }
 });
 </script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
+
 </body>
 </html>
