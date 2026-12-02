@@ -1,105 +1,180 @@
 
 <!DOCTYPE html>
 <html lang="en">
-<head><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-<script>
-const supabaseClient = window.supabase.createClient(
-  "https://wvnblnmcbkjxkyondjlk.supabase.co",
-  "sb_publishable_8ae8WDo4kMuyK15WJtgIEA_lBYsbieF"
-);
-</script>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ClearTrace X | Dashboard</title>
-<style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  min-height: 100vh;
-  background: #F5F0E7;
-  color: #302820;
-  font-family: Arial, sans-serif;
-}
-nav {
-  padding: 24px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  background: #EAE1D4;
-  border-bottom: 1px solid #DED3C4;
-}
-.logo { font-size: 22px; font-weight: 800; }
-.logo span { color: #927658; }
-button {
-  padding: 12px 22px;
-  border: 0;
-  border-radius: 8px;
-  background: #78634E;
-  color: white;
-  cursor: pointer;
-}
-main {
-  max-width: 1050px;
-  margin: 65px auto;
-  padding: 20px;
-}
-h1 { font-size: 38px; }
-p { color: #887C70; }
-.card {
-  margin-top: 35px;
-  padding: 35px;
-  background: #FCFAF6;
-  border: 1px solid #E7DED1;
-  border-radius: 18px;
-}
-</style>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>ClearTrace X | Dashboard</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #F5F0E7;
+      color: #302820;
+      font-family: Arial, sans-serif;
+    }
+
+    nav {
+      padding: 24px 7%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #EAE1D4;
+      border-bottom: 1px solid #DED3C4;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .logo span {
+      color: #927658;
+    }
+
+    button {
+      padding: 12px 22px;
+      border: 0;
+      border-radius: 8px;
+      background: #78634E;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #574735;
+    }
+
+    main {
+      max-width: 1050px;
+      margin: 65px auto;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 38px;
+    }
+
+    p {
+      color: #887C70;
+    }
+
+    .card {
+      margin-top: 35px;
+      padding: 35px;
+      background: #FCFAF6;
+      border: 1px solid #E7DED1;
+      border-radius: 18px;
+    }
+
+    #user {
+      color: #78634E;
+      font-weight: bold;
+    }
+
+    #status {
+      color: #A04D36;
+    }
+  </style>
 </head>
+
 <body>
 
-<nav>
-  <div class="logo">ClearTrace <span>X</span></div>
-  <button id="logout">Logout</button>
-</nav>
+  <nav>
+    <div class="logo">ClearTrace <span>X</span></div>
+    <button id="logout">Logout</button>
+  </nav>
 
-<main>
-  <p>YOUR WORKSPACE</p>
-  <h1>Welcome to ClearTrace X.</h1>
-  <div class="card">
-    <h2>Dashboard</h2>
-    <p id="user">Loading account...</p>
-    <p>Your AI audit workspace is ready.</p>
-  </div>
-</main>
+  <main>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="config.js"></script>
-<script>
-async function init() {
-  const { data, error } = await supabaseClient.auth.getSession();
+    <p>YOUR WORKSPACE</p>
 
-  if (error || !data.session) {
-    location.replace("index.html");
-    return;
-  }
+    <h1>Welcome to ClearTrace X.</h1>
 
-  document.getElementById("user").textContent =
-    "Logged in as: " + data.session.user.email;
-}
+    <div class="card">
 
-supabaseClient.auth.onAuthStateChange((event, session) => {
-  if (event === "SIGNED_OUT" || !session) {
-    location.replace("index.html");
-  }
-});
+      <h2>Dashboard</h2>
 
-document.getElementById("logout").onclick = async () => {
-  const { error } = await supabaseClient.auth.signOut();
-  if (error) alert(error.message);
-};
+      <p id="user">Loading account...</p>
 
-init();
-</script>
+      <p>Your AI audit workspace is ready.</p>
+
+      <p id="status"></p>
+
+    </div>
+
+  </main>
+
+  <!-- SUPABASE LIBRARY -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <script>
+
+    // INITIALIZE SUPABASE
+
+    const supabaseClient = window.supabase.createClient(
+      "https://wvnblnmcbkjxkyondjlk.supabase.co",
+      "sb_publishable_8ae8WDo4kMuyK15WJtgIEA_lBYsbieF"
+    );
+
+    // CHECK USER SESSION
+
+    async function initDashboard() {
+
+      const userElement = document.getElementById("user");
+      const statusElement = document.getElementById("status");
+
+      try {
+
+        const { data, error } =
+          await supabaseClient.auth.getSession();
+
+        if (error) throw error;
+
+        if (!data.session) {
+          location.replace("index.html");
+          return;
+        }
+
+        userElement.textContent =
+          "Logged in as: " + data.session.user.email;
+
+      } catch (error) {
+
+        statusElement.textContent = error.message;
+
+      }
+
+    }
+
+    // LOGOUT FUNCTION
+
+    document.getElementById("logout").addEventListener("click", async () => {
+
+      const { error } =
+        await supabaseClient.auth.signOut();
+
+      if (error) {
+        alert(error.message);
+        return;
+      }
+
+      location.replace("index.html");
+
+    });
+
+    // START DASHBOARD
+
+    initDashboard();
+
+  </script>
+
 </body>
 </html>
-
