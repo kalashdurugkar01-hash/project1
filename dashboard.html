@@ -1,180 +1,527 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClearTrace X | AI Audit Workspace</title>
 
-  <title>ClearTrace X | Dashboard</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-  <style>
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: #F5F0E7;
-      color: #302820;
-      font-family: Arial, sans-serif;
-    }
-
-    nav {
-      padding: 24px 7%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #EAE1D4;
-      border-bottom: 1px solid #DED3C4;
-    }
-
-    .logo {
-      font-size: 22px;
-      font-weight: 800;
-    }
-
-    .logo span {
-      color: #927658;
-    }
-
-    button {
-      padding: 12px 22px;
-      border: 0;
-      border-radius: 8px;
-      background: #78634E;
-      color: white;
-      cursor: pointer;
-    }
-
-    button:hover {
-      background: #574735;
-    }
-
-    main {
-      max-width: 1050px;
-      margin: 65px auto;
-      padding: 20px;
-    }
-
-    h1 {
-      font-size: 38px;
-    }
-
-    p {
-      color: #887C70;
-    }
-
-    .card {
-      margin-top: 35px;
-      padding: 35px;
-      background: #FCFAF6;
-      border: 1px solid #E7DED1;
-      border-radius: 18px;
-    }
-
-    #user {
-      color: #78634E;
-      font-weight: bold;
-    }
-
-    #status {
-      color: #A04D36;
-    }
-  </style>
+<style>
+:root {
+  --bg:#F5F0E7;
+  --panel:#FCFAF6;
+  --sidebar:#EAE1D4;
+  --text:#302820;
+  --muted:#938679;
+  --accent:#78634E;
+  --border:#E7DED1;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+button {cursor:pointer;font:inherit}
+.layout {display:flex;min-height:100vh}
+.sidebar {
+  width:245px;
+  background:var(--sidebar);
+  padding:27px 18px;
+  border-right:1px solid var(--border);
+  position:fixed;
+  height:100vh;
+}
+.brand {
+  font-size:22px;
+  font-weight:800;
+  padding:8px 12px 35px;
+}
+.brand span {color:#927658}
+.menu-title {
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--muted);
+  padding:15px 12px;
+}
+.nav-btn {
+  display:flex;
+  width:100%;
+  text-align:left;
+  gap:12px;
+  align-items:center;
+  padding:13px 14px;
+  margin:4px 0;
+  background:transparent;
+  color:#716252;
+  border:0;
+  border-radius:9px;
+  font-size:13px;
+}
+.nav-btn:hover,.nav-btn.active {
+  background:#DCD0C0;
+  color:#493A2D;
+  font-weight:700;
+}
+.side-bottom {
+  position:absolute;
+  bottom:25px;
+  left:18px;
+  right:18px;
+}
+.main {
+  margin-left:245px;
+  width:calc(100% - 245px);
+  padding:30px 4%;
+}
+.topbar {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-bottom:35px;
+}
+.topbar p {color:var(--muted);font-size:12px}
+.avatar {
+  width:40px;height:40px;
+  border-radius:50%;
+  background:#D8C6AE;
+  display:grid;place-items:center;
+  font-weight:bold;
+}
+h1 {font-size:29px;margin:0 0 8px}
+h2 {font-size:17px}
+.muted {color:var(--muted);font-size:13px}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:17px;
+  margin:25px 0;
+}
+.card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:13px;
+  padding:22px;
+}
+.metric-label {font-size:12px;color:var(--muted)}
+.metric {font-size:29px;font-weight:800;margin:15px 0 8px}
+.metric-foot {font-size:11px;color:#71866B}
+.content-grid {
+  display:grid;
+  grid-template-columns:1.5fr 1fr;
+  gap:18px;
+}
+.chart-box {height:260px}
+.section {display:none}
+.section.active {display:block}
+.table-wrap {overflow-x:auto}
+table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:12px;
+  min-width:530px;
+}
+th,td {
+  padding:15px 12px;
+  border-bottom:1px solid var(--border);
+  text-align:left;
+}
+th {color:var(--muted);font-weight:600}
+.status {
+  padding:5px 9px;
+  border-radius:20px;
+  font-size:10px;
+  background:#E7EADF;
+  color:#526A49;
+}
+.warning {background:#F4E8D8;color:#987044}
+.danger {background:#F1DFDA;color:#A24E40}
+.header-row {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:18px;
+}
+.action {
+  border:0;
+  border-radius:8px;
+  background:var(--accent);
+  color:white;
+  padding:10px 15px;
+  font-size:12px;
+}
+.log {
+  padding:17px 0;
+  border-bottom:1px solid var(--border);
+  font-size:13px;
+}
+.log small {display:block;color:var(--muted);margin-top:7px}
+.report-card {margin-bottom:15px}
+.mobile-menu {display:none}
+input,select {
+  padding:11px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:var(--panel);
+  color:var(--text);
+}
+@media(max-width:950px) {
+  .grid {grid-template-columns:repeat(2,1fr)}
+  .content-grid {grid-template-columns:1fr}
+}
+@media(max-width:650px) {
+  .sidebar {
+    display:none;
+    z-index:10;
+    width:245px;
+  }
+  .sidebar.open {display:block}
+  .main {margin-left:0;width:100%;padding:20px 15px}
+  .mobile-menu {display:inline-block}
+  .grid {grid-template-columns:1fr 1fr;gap:9px}
+  .card {padding:15px}
+  .metric {font-size:23px}
+  h1 {font-size:23px}
+}
+</style>
 </head>
 
 <body>
+<div class="layout">
 
-  <nav>
-    <div class="logo">ClearTrace <span>X</span></div>
-    <button id="logout">Logout</button>
-  </nav>
+<aside class="sidebar" id="sidebar">
+  <div class="brand">ClearTrace <span>X</span></div>
 
-  <main>
+  <div class="menu-title">WORKSPACE</div>
 
-    <p>YOUR WORKSPACE</p>
+  <button class="nav-btn active" data-page="overview">◫ &nbsp; Overview</button>
+  <button class="nav-btn" data-page="agents">◉ &nbsp; AI Agents</button>
+  <button class="nav-btn" data-page="tracing">⌘ &nbsp; Decision Tracing</button>
+  <button class="nav-btn" data-page="logs">▤ &nbsp; Audit Logs</button>
+  <button class="nav-btn" data-page="risk">◇ &nbsp; Risk Analysis</button>
+  <button class="nav-btn" data-page="reports">▧ &nbsp; Reports</button>
 
-    <h1>Welcome to ClearTrace X.</h1>
+  <div class="side-bottom">
+    <div class="menu-title">ACCOUNT</div>
+    <button class="nav-btn" data-page="settings">⚙ &nbsp; Settings</button>
+    <button class="nav-btn" id="logout">↪ &nbsp; Logout</button>
+  </div>
+</aside>
 
+<main class="main">
+
+<div class="topbar">
+  <div>
+    <button class="action mobile-menu" id="menuToggle">☰</button>
+    <p>YOUR WORKSPACE / CLEARTRACE X</p>
+  </div>
+  <div class="avatar" id="avatar">U</div>
+</div>
+
+<!-- OVERVIEW -->
+<section class="section active" id="overview">
+  <h1>Welcome to ClearTrace X.</h1>
+  <p class="muted" id="welcomeEmail">Loading account...</p>
+
+  <div class="grid">
     <div class="card">
+      <div class="metric-label">Total AI Agents</div>
+      <div class="metric">08</div>
+      <div class="metric-foot">Demo metric</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Decisions Traced</div>
+      <div class="metric">1,284</div>
+      <div class="metric-foot">Demo metric</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Risk Alerts</div>
+      <div class="metric">12</div>
+      <div class="metric-foot">Demo metric</div>
+    </div>
+    <div class="card">
+      <div class="metric-label">Audit Coverage</div>
+      <div class="metric">96%</div>
+      <div class="metric-foot">Demo metric</div>
+    </div>
+  </div>
 
-      <h2>Dashboard</h2>
-
-      <p id="user">Loading account...</p>
-
-      <p>Your AI audit workspace is ready.</p>
-
-      <p id="status"></p>
-
+  <div class="content-grid">
+    <div class="card">
+      <div class="header-row">
+        <h2>Decision Activity</h2>
+        <span class="muted">Demo data</span>
+      </div>
+      <div class="chart-box"><canvas id="activityChart"></canvas></div>
     </div>
 
-  </main>
+    <div class="card">
+      <h2>Risk Distribution</h2>
+      <div class="chart-box"><canvas id="riskChart"></canvas></div>
+    </div>
+  </div>
 
-  <!-- SUPABASE LIBRARY -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <div class="card" style="margin-top:18px">
+    <h2>Recent Agent Activity</h2>
+    <div id="recentActivity"></div>
+  </div>
+</section>
 
-  <script>
+<!-- AGENTS -->
+<section class="section" id="agents">
+  <h1>AI Agent Monitoring</h1>
+  <p class="muted">Monitor registered AI agents.</p>
+  <div class="card">
+    <div class="header-row"><h2>Agent Registry</h2><span class="muted">Sample data</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>AGENT</th><th>TYPE</th><th>STATUS</th><th>DECISIONS</th></tr></thead>
+        <tbody>
+          <tr><td>Research Agent</td><td>Research</td><td><span class="status">Active</span></td><td>420</td></tr>
+          <tr><td>Finance Agent</td><td>Analysis</td><td><span class="status">Active</span></td><td>315</td></tr>
+          <tr><td>Support Agent</td><td>Customer Support</td><td><span class="status">Active</span></td><td>286</td></tr>
+          <tr><td>Security Agent</td><td>Monitoring</td><td><span class="status warning">Review</span></td><td>263</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
 
-    // INITIALIZE SUPABASE
+<!-- TRACING -->
+<section class="section" id="tracing">
+  <h1>Decision Tracing</h1>
+  <p class="muted">Explore how an AI decision was made.</p>
+  <div class="card">
+    <h2>Example Decision Trace</h2>
+    <div class="log">01 — Input Received<small>Example: Customer requested account verification.</small></div>
+    <div class="log">02 — Context Retrieved<small>Example: Previous verification record retrieved.</small></div>
+    <div class="log">03 — Agent Analysis<small>Example: Agent evaluated the available information.</small></div>
+    <div class="log">04 — Decision Generated<small>Example: Request sent for human review.</small></div>
+    <div class="log">05 — Audit Record<small>Example: Decision metadata recorded.</small></div>
+    <p class="muted">Illustrative trace only. Connect your agent backend to display real reasoning and records.</p>
+  </div>
+</section>
 
-    const supabaseClient = window.supabase.createClient(
-      "https://wvnblnmcbkjxkyondjlk.supabase.co",
-      "sb_publishable_8ae8WDo4kMuyK15WJtgIEA_lBYsbieF"
-    );
+<!-- LOGS -->
+<section class="section" id="logs">
+  <h1>Audit Logs</h1>
+  <p class="muted">Review example events from your audit workspace.</p>
+  <div class="card">
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>EVENT ID</th><th>AGENT</th><th>EVENT</th><th>RESULT</th></tr></thead>
+        <tbody>
+          <tr><td>CT-001</td><td>Research Agent</td><td>Data retrieval</td><td><span class="status">Success</span></td></tr>
+          <tr><td>CT-002</td><td>Finance Agent</td><td>Risk evaluation</td><td><span class="status warning">Review</span></td></tr>
+          <tr><td>CT-003</td><td>Support Agent</td><td>Response generated</td><td><span class="status">Success</span></td></tr>
+          <tr><td>CT-004</td><td>Security Agent</td><td>Policy check</td><td><span class="status danger">Flagged</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
 
-    // CHECK USER SESSION
+<!-- RISK -->
+<section class="section" id="risk">
+  <h1>Risk Analysis</h1>
+  <p class="muted">Example risk monitoring overview.</p>
+  <div class="grid">
+    <div class="card"><div class="metric-label">High Risk</div><div class="metric">03</div></div>
+    <div class="card"><div class="metric-label">Medium Risk</div><div class="metric">09</div></div>
+    <div class="card"><div class="metric-label">Low Risk</div><div class="metric">84</div></div>
+    <div class="card"><div class="metric-label">Pending Review</div><div class="metric">05</div></div>
+  </div>
+  <div class="card">
+    <h2>Risk Review Queue</h2>
+    <div class="log">Security Agent — Policy check requires review <span class="status danger">High</span></div>
+    <div class="log">Finance Agent — Unusual result <span class="status warning">Medium</span></div>
+    <p class="muted">All values are illustrative demo data.</p>
+  </div>
+</section>
 
-    async function initDashboard() {
+<!-- REPORTS -->
+<section class="section" id="reports">
+  <h1>Audit Reports</h1>
+  <p class="muted">Generate a basic sample workspace report.</p>
+  <div class="card report-card">
+    <h2>Workspace Summary</h2>
+    <p>Total sample agents: 8</p>
+    <p>Sample decisions: 1,284</p>
+    <p>Sample risk alerts: 12</p>
+    <button class="action" id="downloadReport">Download Demo Report</button>
+  </div>
+</section>
 
-      const userElement = document.getElementById("user");
-      const statusElement = document.getElementById("status");
+<!-- SETTINGS -->
+<section class="section" id="settings">
+  <h1>Settings</h1>
+  <p class="muted">Your account information.</p>
+  <div class="card">
+    <h2>Account Profile</h2>
+    <p id="profileEmail">Loading...</p>
+    <button class="action" id="settingsLogout">Sign out</button>
+  </div>
+</section>
 
-      try {
+</main>
+</div>
 
-        const { data, error } =
-          await supabaseClient.auth.getSession();
+<script>
+const SUPABASE_URL = "https://wvnblnmcbkjxkyondjlk.supabase.co";
+const SUPABASE_KEY = "sb_publishable_8ae8WDo4kMuyK15WJtgIEA_lBYsbieF";
 
-        if (error) throw error;
+const supabaseClient = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
 
-        if (!data.session) {
-          location.replace("index.html");
-          return;
-        }
+// AUTHENTICATION
+async function init() {
+  try {
+    const {data, error} = await supabaseClient.auth.getSession();
+    if (error) throw error;
 
-        userElement.textContent =
-          "Logged in as: " + data.session.user.email;
-
-      } catch (error) {
-
-        statusElement.textContent = error.message;
-
-      }
-
+    if (!data.session) {
+      location.replace("index.html");
+      return;
     }
 
-    // LOGOUT FUNCTION
+    const email = data.session.user.email || "User";
+    document.getElementById("welcomeEmail").textContent = "Logged in as: " + email;
+    document.getElementById("profileEmail").textContent = email;
+    document.getElementById("avatar").textContent = email.charAt(0).toUpperCase();
 
-    document.getElementById("logout").addEventListener("click", async () => {
+    showActivity();
+    showCharts();
 
-      const { error } =
-        await supabaseClient.auth.signOut();
+  } catch (error) {
+    document.getElementById("welcomeEmail").textContent = "Unable to load account: " + error.message;
+  }
+}
 
-      if (error) {
-        alert(error.message);
-        return;
-      }
+// NAVIGATION
+document.querySelectorAll(".nav-btn[data-page]").forEach(button => {
+  button.addEventListener("click", () => {
+    const page = button.dataset.page;
 
-      location.replace("index.html");
+    document.querySelectorAll(".section").forEach(section => section.classList.remove("active"));
+    document.querySelectorAll(".nav-btn[data-page]").forEach(btn => btn.classList.remove("active"));
 
-    });
+    document.getElementById(page).classList.add("active");
+    button.classList.add("active");
 
-    // START DASHBOARD
+    document.getElementById("sidebar").classList.remove("open");
+  });
+});
 
-    initDashboard();
+document.getElementById("menuToggle").addEventListener("click", () => {
+  document.getElementById("sidebar").classList.toggle("open");
+});
 
-  </script>
+// LOGOUT
+async function logout() {
+  const {error} = await supabaseClient.auth.signOut();
+  if (error) {
+    alert(error.message);
+    return;
+  }
+  location.replace("index.html");
+}
+
+document.getElementById("logout").addEventListener("click", logout);
+document.getElementById("settingsLogout").addEventListener("click", logout);
+
+supabaseClient.auth.onAuthStateChange((event) => {
+  if (event === "SIGNED_OUT") location.replace("index.html");
+});
+
+// SAMPLE ACTIVITY
+function showActivity() {
+  const items = [
+    ["Research Agent","Context retrieval completed","Just now"],
+    ["Finance Agent","Risk evaluation generated","5 minutes ago"],
+    ["Support Agent","Response generated","12 minutes ago"],
+    ["Security Agent","Policy review requested","20 minutes ago"]
+  ];
+
+  document.getElementById("recentActivity").innerHTML =
+    items.map(item => `
+      <div class="log">
+        <strong>${item[0]}</strong> — ${item[1]}
+        <small>${item[2]}</small>
+      </div>
+    `).join("");
+}
+
+// CHARTS
+function showCharts() {
+  if (!window.Chart) return;
+
+  new Chart(document.getElementById("activityChart"), {
+    type:"line",
+    data:{
+      labels:["Mon","Tue","Wed","Thu","Fri","Sat","Sun"],
+      datasets:[{
+        label:"Decisions",
+        data:[30,55,42,75,62,90,80],
+        borderColor:"#927658",
+        backgroundColor:"rgba(146,118,88,0.12)",
+        fill:true,
+        tension:0.4
+      }]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:false
+    }
+  });
+
+  new Chart(document.getElementById("riskChart"), {
+    type:"doughnut",
+    data:{
+      labels:["Low","Medium","High"],
+      datasets:[{
+        data:[84,9,3],
+        backgroundColor:["#9EAF91","#D6B58A","#B77C70"],
+        borderWidth:0
+      }]
+    },
+    options:{
+      responsive:true,
+      maintainAspectRatio:false
+    }
+  });
+}
+
+// DEMO REPORT DOWNLOAD
+document.getElementById("downloadReport").addEventListener("click", () => {
+  const report = [
+    "CLEARTRACE X - DEMO AUDIT REPORT",
+    "Generated: " + new Date().toLocaleString(),
+    "",
+    "Sample agents: 8",
+    "Sample decisions: 1284",
+    "Sample risk alerts: 12",
+    "",
+    "NOTICE: These are illustrative demo metrics, not live audit records."
+  ].join("\n");
+
+  const blob = new Blob([report], {type:"text/plain"});
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "ClearTraceX-Demo-Report.txt";
+  link.click();
+  URL.revokeObjectURL(url);
+});
+
+init();
+</script>
 
 </body>
 </html>
