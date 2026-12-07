@@ -1,85 +1,46 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ClearTrace X | Meko Audit Workspace</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f4efe6"><meta name="description" content="ClearTrace × Meko — explain, inspect and audit multi-agent loan decisions.">
+<title>ClearTrace × Meko | Decision Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
+<div class="ambient" aria-hidden="true"><i class="orb"></i><i class="orb"></i><i class="orb"></i><i class="orb"></i></div>
 <aside class="sidebar">
-  <h2>◈ ClearTrace <span>× Meko</span></h2>
-  <p>DECISION INTELLIGENCE</p>
-  <nav>
-    <button onclick="showView('explain')">Explain Decision</button>
-    <button onclick="showView('traces')">Portal Trace View</button>
-    <button onclick="showView('lab')">Trace & Resume Lab</button>
-    <button onclick="showView('audit')">Audit Report</button>
-  </nav>
-  <div class="side-bottom">CHALLENGE 07 · BEST AUDITABILITY</div>
+ <div class="brand"><div class="brand-mark">◈</div><h2>ClearTrace <span>× Meko</span></h2></div>
+ <p>DECISION INTELLIGENCE</p>
+ <nav aria-label="Workspace navigation">
+  <button class="active" data-view="explain" onclick="showView('explain')">Explain Decision</button>
+  <button data-view="traces" onclick="showView('traces')">Portal Trace View</button>
+  <button data-view="lab" onclick="showView('lab')">Trace & Resume Lab</button>
+  <button data-view="audit" onclick="showView('audit')">Audit Report</button>
+ </nav>
+ <div class="side-bottom">CHALLENGE 07 · BEST AUDITABILITY<span>SHOW YOUR WORK · DECISION INTELLIGENCE</span></div>
 </aside>
-
 <main>
-<header>
-  <div>
-    <small>SHOW YOUR WORK</small>
-    <h1 id="heading">Explain This Decision</h1>
-  </div>
-  <span class="pill">DEMO WORKSPACE</span>
-</header>
-
-<div class="notice">Synthetic demonstration data only. All final lending decisions require authorized human review.</div>
-
-<section id="explain" class="view">
-  <h2>Decision Explorer</h2>
-  <select id="decisionSelect" onchange="renderDecision()"></select>
-  <div id="decisionContent"></div>
-</section>
-
-<section id="traces" class="view hidden">
-  <h2>Meko Portal Trace View</h2>
-  <select id="traceSelect" onchange="renderTrace()"></select>
-  <div id="traceContent"></div>
-</section>
-
+<header><div><small>SHOW YOUR WORK</small><h1 id="heading">Explain This Decision</h1></div><div class="header-meta"><span class="pill">DEMO WORKSPACE</span></div></header>
+<div class="notice">Synthetic demonstration data only. Every outcome is illustrative; final lending decisions require authorized human review.</div>
+<section id="explain" class="view"><h2>Decision Explorer</h2><select id="decisionSelect" aria-label="Choose a decision" onchange="renderDecision()"></select><div id="decisionContent"></div></section>
+<section id="traces" class="view hidden"><h2>Meko Portal Trace View</h2><select id="traceSelect" aria-label="Choose a trace" onchange="renderTrace()"></select><div id="traceContent"></div></section>
 <section id="lab" class="view hidden">
-  <h2>Trace & Resume Lab</h2>
-  <div class="panel">
-    <form id="runForm">
-      <input name="applicant" placeholder="Applicant name" value="Demo Applicant" required>
-      <input name="amount" type="number" placeholder="Loan amount" value="18000" required>
-      <input name="score" type="number" placeholder="Credit score" value="690" required>
-      <input name="dti" type="number" placeholder="DTI %" value="38" required>
-      <select name="failure">
-        <option value="">No failure</option>
-        <option value="credit">Agent 2 timeout</option>
-        <option value="policy">Agent 3 HTTP 503</option>
-      </select>
-      <button class="primary">Run Workflow</button>
-    </form>
-    <div id="labResult"></div>
-  </div>
-  <div class="panel">
-    <h3>Counterfactual Replay</h3>
-    <select id="replaySelect"></select>
-    <input id="replayAmount" type="number" value="12000">
-    <button onclick="replayDecision()" class="primary">Replay Decision</button>
-    <div id="replayResult"></div>
-  </div>
+ <h2>Trace & Resume Lab</h2>
+ <div class="panel"><h3>Run a new synthetic workflow</h3>
+ <form id="runForm">
+  <input name="applicant" placeholder="Applicant name" value="Demo Applicant" aria-label="Applicant name" required>
+  <input name="amount" type="number" placeholder="Loan amount" value="18000" aria-label="Loan amount" required>
+  <input name="score" type="number" placeholder="Credit score" value="690" aria-label="Credit score" required>
+  <input name="dti" type="number" placeholder="DTI %" value="38" aria-label="Debt to income percentage" required>
+  <select name="failure" aria-label="Simulate a failure"><option value="">No failure</option><option value="credit">Agent 2 timeout</option><option value="policy">Agent 3 HTTP 503</option></select>
+  <button class="primary">Run Workflow</button>
+ </form><div id="labResult"></div></div>
+ <div class="panel"><h3>Counterfactual Replay</h3><p style="color:#8c7b68;font-size:12px">Replay a trace with a different amount to inspect how the demo workflow responds.</p>
+ <select id="replaySelect" aria-label="Choose a trace to replay"></select><input id="replayAmount" type="number" value="12000" aria-label="Replay amount">
+ <button onclick="replayDecision()" class="primary">Replay Decision</button><div id="replayResult"></div></div>
 </section>
-
-<section id="audit" class="view hidden">
-  <h2>Audit Report</h2>
-  <div id="auditContent"></div>
-  <button onclick="exportJSON()" class="primary">Export JSON</button>
-  <button onclick="exportReport()" class="primary">Export Markdown</button>
-  <button onclick="window.print()" class="primary">Print / PDF</button>
-</section>
+<section id="audit" class="view hidden"><h2>Audit Report</h2><div id="auditContent"></div><button onclick="exportJSON()" class="primary">Export JSON</button><button onclick="exportReport()" class="primary">Export Markdown</button><button onclick="window.print()" class="primary">Print / PDF</button></section>
 </main>
-
-<script src="data/traces.js"></script>
-<script src="engine/agents.js"></script>
-<script src="app.js"></script>
-</body>
-</html>
+<script src="data/traces.js"></script><script src="engine/agents.js"></script><script src="app.js"></script>
+</body></html>
